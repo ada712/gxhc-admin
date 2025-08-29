@@ -5,7 +5,7 @@ const Setting = {
   // 路由前缀
   routePre: '/admin',
   // 生产环境构建文件的目录名
-  outputDir: 'admin',
+  outputDir: 'dist',
   // 接口请求地址
   apiBaseURL: VUE_APP_API_URL,
   // 路由模式，可选值为 history 或 hash

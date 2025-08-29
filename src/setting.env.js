@@ -19,8 +19,7 @@ const Setting = {
   // 部署应用包时的基本 URL
   publicPath: env === 'development' ? '/admin/' : '/admin/',
   // 生产环境构建文件的目录名
-  // outputDir: 'dist',
-  outputDir: 'admin',
+  outputDir: 'dist',
   // 放置生成的静态资源 (js、css、img、fonts) 的 (相对于 outputDir 的) 目录。
   assetsDir: 'view_admin',
   // 开发环境每次保存时 lint 代码，会将 lint 错误输出为编译警告
