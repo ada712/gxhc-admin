@@ -60,12 +60,12 @@
       :imgSize="{ width: '330px', height: '155px' }"
       ref="verify"
     ></Verify>
-    <div class="footer">
+    <!-- <div class="footer">
       <div class="pull-right" v-if="copyright">{{ copyright }}</div>
       <div class="pull-right" v-else>
         Copyright © 2014-2023 <a href="https://www.crmeb.com" target="_blank">{{ version }}</a>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 <script>
@@ -398,7 +398,7 @@ export default {
 }
 
 .containerSamll {
-  /* width: 56% !important; */
+  width: 56% !important;
   background: #fff !important;
 }
 

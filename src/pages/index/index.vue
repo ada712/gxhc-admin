@@ -1,16 +1,17 @@
 <template>
-  <div>
+  <div class="w-full flex items-center justify-center" style="height: 80vh;">
+    <p>欢迎登录后台管理系统～</p>
     <!-- <div class="open-image" @click="clear" v-if="openImage">
       <img src="@/assets/images/wechat_demo.png" alt="" />
     </div> -->
     <!--头部-->
-    <base-info ref="baseInfo" />
+    <!-- <base-info ref="baseInfo" /> -->
     <!--小方块-->
-    <grid-menu />
+    <!-- <grid-menu /> -->
     <!--订单统计-->
-    <visit-chart ref="visitChart" />
+    <!-- <visit-chart ref="visitChart" /> -->
     <!--用户-->
-    <user-chart ref="userChart" />
+    <!-- <user-chart ref="userChart" /> -->
     <!--版本升级-->
     <!-- <upgrade v-if="force_reminder == 1" /> -->
   </div>

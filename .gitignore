@@ -2,6 +2,7 @@
 node_modules
 /dist
 /docker
+/gxhc
 
 
 # local env files

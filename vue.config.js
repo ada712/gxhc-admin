@@ -104,4 +104,11 @@ module.exports = {
   publicPath: '/admin',
   assetsDir: 'system_static',
   indexPath: 'index.html',
+  css: {
+    loaderOptions: {
+      postcss: {
+        plugins: [require('tailwindcss'), require('autoprefixer')],
+      },
+    },
+  },
 };

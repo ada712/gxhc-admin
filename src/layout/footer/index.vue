@@ -1,9 +1,9 @@
 <template>
-  <div class="layout-footer mt15">
+  <!-- <div class="layout-footer mt15">
     <div class="layout-footer-warp">
       <iCopyright />
     </div>
-  </div>
+  </div> -->
 </template>
 
 <script>

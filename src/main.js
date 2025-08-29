@@ -39,6 +39,7 @@ import 'xe-utils';
 import 'vxe-table/lib/style.css';
 
 import 'v-org-tree/dist/v-org-tree.css';
+import '@/assets/tailwind.css';
 import './styles/index.scss';
 import 'swiper/css/swiper.css';
 import 'viewerjs/dist/viewer.css';
