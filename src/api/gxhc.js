@@ -51,3 +51,19 @@ export function setPointRecordMark(id, data) {
     data,
   });
 }
+
+export function getBpRecordList(data) {
+  return request({
+    url: 'bp/get_list',
+    method: 'get',
+    params: data,
+  });
+}
+
+export function getBpRecordDetail(data) {
+  return request({
+    url: 'marketing/energy_record',
+    method: 'get',
+    params: data,
+  });
+}

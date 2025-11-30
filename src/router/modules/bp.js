@@ -24,6 +24,24 @@ export default {
   component: LayoutMain,
   children: [
     {
+      path: 'record/index',
+      name: `${pre}invoice`,
+      meta: {
+        auth: ['admin-bp-record-index'],
+        title: 'BP记录',
+      },
+      component: () => import('@/pages/bp/record/index'),
+    },
+    {
+      path: 'plus/index',
+      name: `${pre}invoice`,
+      meta: {
+        auth: ['admin-bp-plus-index'],
+        title: 'Plus订单',
+      },
+      component: () => import('@/pages/bp/order/index'),
+    },
+    {
       path: 'apply/live',
       name: `${pre}invoice`,
       meta: {

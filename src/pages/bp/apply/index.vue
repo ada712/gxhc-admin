@@ -111,7 +111,7 @@
 </template>
 
 <script>
-import { getLiveApplyList, getLiveApplyDetail, deleteLiveApply } from '@/api/gxhc';
+import { getLiveApplyList, getLiveApplyDetail } from '@/api/gxhc';
 
 export default {
   name: 'liveApply',
@@ -231,14 +231,14 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        deleteLiveApply(row.id)
-          .then(response => {
-            this.$message.success('删除成功');
-            this.getList();
-          })
-          .catch(error => {
-            this.$message.error('删除失败: ' + (error.msg || error.message || '未知错误'));
-          });
+        // deleteLiveApply(row.id)
+        //   .then(response => {
+        //     this.$message.success('删除成功');
+        //     this.getList();
+        //   })
+        //   .catch(error => {
+        //     this.$message.error('删除失败: ' + (error.msg || error.message || '未知错误'));
+        //   });
       });
     },
     submitForm() {
