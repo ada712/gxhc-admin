@@ -190,6 +190,15 @@ export default {
       component: () => import('@/pages/setting/setSystem/index'),
     },
     {
+      path: 'system_visualization_data',
+      name: `${pre}systemGroupData`,
+      meta: {
+        auth: ['admin-setting-system_visualization_data'],
+        title: '数据配置',
+      },
+      component: () => import('@/pages/system/group/visualization'),
+    },
+    {
       path: 'storage',
       name: `${pre}storage`,
       meta: {

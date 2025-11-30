@@ -519,7 +519,23 @@ export function groupSaveApi(data) {
 /**
  * @description 引导页数据配置保存
  */
+export function openAdvSave(data) {
+  return request({
+    url: `diy/open_adv/add`,
+    method: 'POST',
+    data,
+  });
+}
 
+/**
+ * @description 引导页数据配置保存
+ */
+export function getOpenAdv() {
+  return request({
+    url: `diy/open_adv/info`,
+    method: 'get',
+  });
+}
 
 /**
  * @description 获取pc商城端logo

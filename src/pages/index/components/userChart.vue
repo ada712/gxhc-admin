@@ -1,7 +1,7 @@
 <template>
   <div @resize="handleResize">
-    <el-row :gutter="16">
-      <el-col :xl="16" :lg="12" :md="24" :sm="24" :xs="24" class="ivu-mb dashboard-console-visit">
+    <el-row :gutter="24">
+      <el-col :xl="24" :lg="24" :md="24" :sm="24" :xs="24" class="ivu-mb dashboard-console-visit">
         <el-card :bordered="false" shadow="never">
           <div class="card-title">
             <el-avatar
@@ -20,7 +20,7 @@
           ></echarts-from>
         </el-card>
       </el-col>
-      <el-col :xl="8" :lg="12" :md="24" :sm="24" :xs="24">
+      <el-col :xl="8" :lg="12" :md="24" :sm="24" :xs="24" v-if="false">
         <el-card :bordered="false" shadow="never" class="dashboard-console-visit">
           <div class="card-title">
             <el-avatar

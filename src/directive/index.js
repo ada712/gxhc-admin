@@ -23,6 +23,9 @@ const importDirective = (Vue) => {
    * v-auth="['string-string']"
   * */
   Vue.directive('auth', directive.auth);
+  
+  Vue.directive('dbClick', directive.dbClick);
+
 };
 
 export default importDirective;

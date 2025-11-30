@@ -32,11 +32,11 @@
     </el-col>
     <el-col v-bind="grid" class="ivu-mb" v-auth="['admin-order-storeOrder-index']">
       <el-card shadow="never">
-        <router-link :to="{ path: $routeProStr + '/order/list' }">
+        <router-link :to="{ path: $routeProStr + '/setting/system_visualization_data' }">
           <div class="icon">
             <i class="iconfont icondingdanguanli" style="color: #b37feb"></i>
           </div>
-          <p>订单管理</p>
+          <p>装修</p>
         </router-link>
       </el-card>
     </el-col>
@@ -62,21 +62,21 @@
     </el-col>
     <el-col v-bind="grid" class="ivu-mb" v-auth="['agent-agent-manage']">
       <el-card shadow="never">
-        <router-link :to="{ path: $routeProStr + '/agent/agent_manage/index' }">
+        <router-link :to="{ path: $routeProStr + '/setting/routine_config/2/7' }">
           <div class="icon">
             <i class="iconfont iconfenxiaoguanli" style="color: #ff7d00"></i>
           </div>
-          <p>分销管理</p>
+          <p>小程序配置</p>
         </router-link>
       </el-card>
     </el-col>
     <el-col v-bind="grid" class="ivu-mb" v-auth="['marketing-store_coupon-index']">
       <el-card shadow="never">
-        <router-link :to="{ path: $routeProStr + '/marketing/store_coupon_issue/index' }">
+        <router-link :to="{ path: $routeProStr + '/system/file' }">
           <div class="icon">
             <i class="iconfont iconyouhuiquan4" style="color: #0fc6c2"></i>
           </div>
-          <p>优惠券</p>
+          <p>素材</p>
         </router-link>
       </el-card>
     </el-col>
