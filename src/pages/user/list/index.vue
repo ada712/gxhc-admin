@@ -68,30 +68,6 @@
                   </el-select>
                 </el-input>
               </el-form-item>
-              <el-form-item label="用户标签：" label-for="label_id">
-                <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
-                  <div style="width: 222px">
-                    <div v-if="selectDataLabel.length">
-                      <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index" class="mr10">{{
-                        item.label_name
-                      }}</el-tag>
-                    </div>
-                    <span class="span" v-else>选择用户关联标签</span>
-                  </div>
-                  <div class="ivu-icon ivu-icon-ios-arrow-down"></div>
-                </div>
-              </el-form-item>
-              <el-form-item label="下单次数：">
-                <el-select v-model="pay_count" placeholder="请选择下单次数" clearable class="form_content_width">
-                  <el-option value="all" label="全部"></el-option>
-                  <el-option value="-1" label="0次"></el-option>
-                  <el-option value="0" label="1次以上"></el-option>
-                  <el-option value="1" label="2次以上"></el-option>
-                  <el-option value="2" label="3次以上"></el-option>
-                  <el-option value="3" label="4次以上"></el-option>
-                  <el-option value="4" label="5次以上"></el-option>
-                </el-select>
-              </el-form-item>
               <el-form-item label="用户分组：">
                 <el-select v-model="group_id" placeholder="请选择用户分组" clearable class="form_content_width">
                   <el-option value="all" label="全部"></el-option>
@@ -114,74 +90,10 @@
                   ></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item label="身份：">
-                <el-select v-model="userFrom.is_promoter" placeholder="请选择" clearable class="form_content_width">
-                  <el-option value="" label="全部"></el-option>
-                  <el-option value="1" label="推广员"></el-option>
-                  <el-option value="0" label="普通用户"></el-option>
-                </el-select>
-              </el-form-item>
-              <el-form-item label="付费会员：" label-for="isMember">
-                <el-select v-model="userFrom.isMember" placeholder="请选择" clearable class="form_content_width">
-                  <el-option value="" label="全部"></el-option>
-                  <el-option value="1" label="是"></el-option>
-                  <el-option value="0" label="否"></el-option>
-                </el-select>
-              </el-form-item>
-              <el-form-item label="访问情况：" label-for="user_time_type">
-                <el-select v-model="user_time_type" placeholder="请选择访问情况" clearable class="form_content_width">
-                  <el-option value="" label="全部"></el-option>
-                  <el-option value="visitno" label="时间段未访问"></el-option>
-                  <el-option value="visit" label="时间段访问过"></el-option>
-                  <el-option value="add_time" label="首次访问"></el-option>
-                </el-select>
-              </el-form-item>
-              <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
-                <el-date-picker
-                  clearable
-                  v-model="timeVal"
-                  type="daterange"
-                  :editable="false"
-                  @change="onchangeTime"
-                  format="yyyy/MM/dd"
-                  value-format="yyyy/MM/dd"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  :picker-options="pickerOptions"
-                  style="width: 250px"
-                ></el-date-picker>
-              </el-form-item>
-              <el-form-item label="地区：" label-for="country">
-                <el-select
-                  v-model="userFrom.country"
-                  placeholder="请选择国家"
-                  clearable
-                  @change="changeCountry"
-                  class="form_content_width"
-                >
-                  <el-option value="domestic" label="中国"></el-option>
-                  <el-option value="abroad" label="外国"></el-option>
-                </el-select>
-              </el-form-item>
-              <el-form-item label="省份：" v-if="userFrom.country === 'domestic'">
-                <el-cascader
-                  :options="addresData"
-                  :value="address"
-                  v-model="address"
-                  @change="handleChange"
-                  clearable
-                  style="width: 250px"
-                ></el-cascader>
-              </el-form-item>
             </div>
-
             <el-form-item class="search-form-sub">
               <el-button type="primary" label="default" @click="userSearchs">搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
-              <a class="ivu-ml-8 font12 ml10" @click="collapse = !collapse">
-                <template v-if="!collapse"> 展开 <i class="el-icon-arrow-down" /> </template>
-                <template v-else> 收起 <i class="el-icon-arrow-up" /> </template>
-              </a>
             </el-form-item>
           </div>
         </el-form>
@@ -194,7 +106,7 @@
       <el-row :gutter="24" justify="space-between">
         <el-col :span="24">
           <el-button v-auth="['admin-user-save']" type="primary" @click="edit({ uid: 0 })">添加用户</el-button>
-          <el-button v-auth="['admin-user-coupon']" @click="onSend">发送优惠券</el-button>
+          <!-- <el-button v-auth="['admin-user-coupon']" @click="onSend">发送优惠券</el-button>
           <el-button
             v-auth="['admin-wechat-news']"
             class="greens mr10"
@@ -202,7 +114,7 @@
             v-if="userFrom.user_type === 'wechat'"
           >
             发送图文消息
-          </el-button>
+          </el-button> -->
           <el-button v-auth="['admin-user-group_set']" @click="setGroup">批量设置分组</el-button>
           <el-button v-auth="['admin-user-set_label']" @click="setLabel">批量设置标签</el-button>
           <el-button class="mr10" @click="exportList">导出</el-button>
@@ -257,11 +169,11 @@
             <div v-if="scope.row.is_del == 1" style="color: red">用户已注销</div>
           </template>
         </el-table-column>
-        <el-table-column label="付费会员" min-width="90">
+        <!-- <el-table-column label="付费会员" min-width="90">
           <template slot-scope="scope">
             <div>{{ scope.row.isMember ? '是' : '否' }}</div>
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column label="用户等级" min-width="90">
           <template slot-scope="scope">
             <div>{{ scope.row.level }}</div>
@@ -282,9 +194,19 @@
             <div>{{ scope.row.user_type }}</div>
           </template>
         </el-table-column>
-        <el-table-column label="余额" prop="now_money" min-width="100" :sortable="true">
+        <!-- <el-table-column label="余额" prop="now_money" min-width="100" :sortable="true">
           <template slot-scope="scope">
             <div>{{ scope.row.now_money }}</div>
+          </template>
+        </el-table-column> -->
+         <el-table-column label="积分" prop="now_money" min-width="100" :sortable="true">
+          <template slot-scope="scope">
+            <div>{{ scope.row.now_money }}</div>
+          </template>
+        </el-table-column>
+         <el-table-column label="能量" prop="now_money" min-width="100" :sortable="true">
+          <template slot-scope="scope">
+            <div>{{ scope.row.energy }}</div>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="120">
@@ -297,8 +219,8 @@
                 <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
                 <el-dropdown-menu slot="dropdown">
                   <!-- <el-dropdown-item command="1">编辑</el-dropdown-item> -->
-                  <el-dropdown-item command="2">积分余额</el-dropdown-item>
-                  <el-dropdown-item command="3">赠送会员</el-dropdown-item>
+                  <el-dropdown-item command="2">积分能量</el-dropdown-item>
+                  <!-- <el-dropdown-item command="3">赠送会员</el-dropdown-item> -->
                   <!--                                <el-dropdown-item command="4" v-if="row.vip_name">清除等级</el-dropdown-item>-->
                   <el-dropdown-item command="5">设置分组</el-dropdown-item>
                   <el-dropdown-item command="6">设置标签</el-dropdown-item>
@@ -465,11 +387,11 @@ export default {
       collapse: false,
       headeNum: [
         { type: '', name: '全部' },
-        { type: 'wechat', name: '微信公众号' },
         { type: 'routine', name: '微信小程序' },
+        //{ type: 'wechat', name: '微信公众号' },
         { type: 'h5', name: 'H5' },
-        { type: 'pc', name: 'PC' },
-        { type: 'app', name: 'APP' },
+        //{ type: 'pc', name: 'PC' },
+        //{ type: 'app', name: 'APP' },
       ],
       address: [],
       addresData: [],

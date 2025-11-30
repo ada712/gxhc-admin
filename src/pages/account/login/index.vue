@@ -1,6 +1,6 @@
 <template>
   <div class="page-account">
-    <div class="container" :class="[fullWidth > 768 ? 'containerSamll' : 'containerBig']">
+    <div class="containers" :class="[fullWidth > 768 ? 'containerSamll' : 'containerBig']">
       <swiper :options="swiperOption" class="swiperPross" v-if="fullWidth > 768">
         <swiper-slide class="swiperPic" v-for="(item, index) in swiperList" :key="index">
           <img :src="item.slide" alt="" />
@@ -389,7 +389,7 @@ export default {
   height: 100%;
 }
 
-.container {
+.containers {
   height: 400px !important;
   padding: 0 !important;
   border-radius: 12px;
@@ -398,7 +398,6 @@ export default {
 }
 
 .containerSamll {
-  width: 56% !important;
   background: #fff !important;
 }
 

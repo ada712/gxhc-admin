@@ -10,8 +10,11 @@
 
 import index from './modules/index';
 import product from './modules/product';
+import order from './modules/order';
+import bp from './modules/bp';
 import user from './modules/user';
 import setting from './modules/setting';
+import marketing from './modules/marketing';
 import cms from './modules/cms';
 import app from './modules/app';
 import system from './modules/system';
@@ -151,8 +154,11 @@ const frameIn = [
     component: () => import('@/components/uploadVideo/index'),
   },
   index,
+  marketing,
   cms,
   product,
+  order,
+  bp,
   user,
   setting,
   system,
