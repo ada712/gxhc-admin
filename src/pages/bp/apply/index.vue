@@ -56,6 +56,16 @@
             <span>{{ scope.row.id }}</span>
           </template>
         </el-table-column>
+        <el-table-column label="用户" min-width="100">
+          <template slot-scope="scope">
+            <span>{{ scope.row.nickname }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="用户电话" min-width="100">
+          <template slot-scope="scope">
+            <span>{{ scope.row.phone }}</span>
+          </template>
+        </el-table-column>
         <el-table-column label="申请人" min-width="100">
           <template slot-scope="scope">
             <span>{{ scope.row.name }}</span>
@@ -68,7 +78,7 @@
         </el-table-column>
         <el-table-column label="是否公开" min-width="100">
           <template slot-scope="scope">
-            <span>{{ scope.row.agree_public === '1' ? '是' : '否' }}</span>
+            <span>{{ scope.row.agree_public == '1' ? '是' : '否' }}</span>
           </template>
         </el-table-column>
         <el-table-column label="预计日期" min-width="120">
@@ -83,7 +93,7 @@
         </el-table-column>
         <el-table-column label="接受调整" min-width="100">
           <template slot-scope="scope">
-            <span>{{ scope.row.accept_adjust === '1' ? '是' : '否' }}</span>
+            <span>{{ scope.row.accept_adjust == '1' ? '是' : '否' }}</span>
           </template>
         </el-table-column>
         <el-table-column label="联系方式" min-width="120">
@@ -131,7 +141,7 @@ export default {
         limit: 15,
         keyword: '',
         field_key: 'all',
-        data: ''
+        data: '',
       },
       currentRow: {
         id: '',
@@ -142,7 +152,7 @@ export default {
         expected_time: '',
         accept_adjust: '',
         contact: '',
-        create_time: ''
+        create_time: '',
       },
       formRules: {
         name: [{ required: true, message: '请输入申请人', trigger: 'blur' }],
@@ -153,9 +163,9 @@ export default {
         accept_adjust: [{ required: true, message: '请选择是否接受时间调整', trigger: 'change' }],
         contact: [
           { required: true, message: '请输入联系方式', trigger: 'blur' },
-          { pattern: /^1[3-9]\d{9}$|^(\d{3,4}-?)?\d{7,8}$/, message: '请输入正确的手机号或电话号码', trigger: 'blur' }
-        ]
-      }
+          { pattern: /^1[3-9]\d{9}$|^(\d{3,4}-?)?\d{7,8}$/, message: '请输入正确的手机号或电话号码', trigger: 'blur' },
+        ],
+      },
     };
   },
   created() {
@@ -169,16 +179,16 @@ export default {
         limit: this.searchForm.limit,
         keyword: this.searchForm.keyword,
         field_key: this.searchForm.field_key,
-        data: this.searchForm.data
+        data: this.searchForm.data,
       };
-      
+
       getLiveApplyList(params)
-        .then(response => {
+        .then((response) => {
           this.applyList = response.data.list || response.data;
           this.total = response.data.count || 0;
           this.loading = false;
         })
-        .catch(error => {
+        .catch((error) => {
           this.$message.error('获取列表失败: ' + (error.msg || error.message || '未知错误'));
           this.loading = false;
         });
@@ -196,7 +206,7 @@ export default {
     handleView(row) {
       this.loading = true;
       getLiveApplyDetail(row.id)
-        .then(response => {
+        .then((response) => {
           this.dialogTitle = '查看申请';
           this.dialogType = 'view';
           this.isEdit = false;
@@ -204,7 +214,7 @@ export default {
           this.dialogVisible = true;
           this.loading = false;
         })
-        .catch(error => {
+        .catch((error) => {
           this.$message.error('获取详情失败: ' + (error.msg || error.message || '未知错误'));
           this.loading = false;
         });
@@ -212,7 +222,7 @@ export default {
     handleEdit(row) {
       this.loading = true;
       getLiveApplyDetail(row.id)
-        .then(response => {
+        .then((response) => {
           this.dialogTitle = '编辑申请';
           this.dialogType = 'edit';
           this.isEdit = true;
@@ -220,7 +230,7 @@ export default {
           this.dialogVisible = true;
           this.loading = false;
         })
-        .catch(error => {
+        .catch((error) => {
           this.$message.error('获取详情失败: ' + (error.msg || error.message || '未知错误'));
           this.loading = false;
         });
@@ -229,7 +239,7 @@ export default {
       this.$confirm('确定删除该申请吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning'
+        type: 'warning',
       }).then(() => {
         // deleteLiveApply(row.id)
         //   .then(response => {
@@ -253,8 +263,8 @@ export default {
     },
     handleDialogClose() {
       this.$refs.applyForm.resetFields();
-    }
-  }
+    },
+  },
 };
 </script>
 

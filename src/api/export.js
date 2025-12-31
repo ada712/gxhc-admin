@@ -10,6 +10,14 @@
 
 import request from '@/libs/request';
 
+export function exportBpList(data) {
+  return request({
+    url: '/export/bp_list',
+    method: 'get',
+    params: data,
+  });
+}
+
 /**
  * 用户列表导出
  */

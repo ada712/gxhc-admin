@@ -61,38 +61,40 @@
             <span>{{ scope.row.nickname }} / {{ scope.row.uid }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="流水线编号" min-width="230">
+        <el-table-column label="推荐人" min-width="110">
+          <template slot-scope="scope">
+            <span>{{ formatSpreadInfo(scope.row) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="订单号" min-width="130">
+          <template slot-scope="scope">
+            <span>{{ scope.row.order_id }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="订单状态" min-width="130">
+          <template slot-scope="scope">
+            <div v-if="scope.row.paid == 0">未支付</div>
+            <div v-else-if="scope.row.paid == 1">已支付</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="订单金额" min-width="100">
+          <template slot-scope="scope">
+            <span>{{ scope.row.total_price }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="抵扣金额" min-width="100">
+          <template slot-scope="scope">
+            <span>{{ scope.row.deduction_price }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="实付金额" min-width="100">
+          <template slot-scope="scope">
+            <span>{{ scope.row.pay_price }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="流水线编号" min-width="220">
           <template slot-scope="scope">
             <span>{{ scope.row.run_id }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="类型" min-width="80">
-          <template slot-scope="scope">
-            <span
-              :class="{
-                'type-base': scope.row.target !== 'export_optimization',
-                'type-plus': scope.row.target === 'export_optimization',
-              }"
-            >
-              {{ scope.row.target == 'export_optimization' ? 'Plus' : 'Base' }}
-            </span>
-          </template>
-        </el-table-column>
-        <el-table-column label="状态" min-width="80">
-          <template slot-scope="scope">
-            <span :class="getStatusClass(scope.row.status, scope.row.progress)">
-              {{ getStatusText(scope.row.status, scope.row.progress) }}
-            </span>
-          </template>
-        </el-table-column>
-        <el-table-column label="进度" min-width="120">
-          <template slot-scope="scope">
-            <el-progress :percentage="scope.row.progress" :status="getProgressStatus(scope.row.status)"></el-progress>
-          </template>
-        </el-table-column>
-        <el-table-column label="原始文件名" min-width="200">
-          <template slot-scope="scope">
-            <span>{{ scope.row.origina_filename }}</span>
           </template>
         </el-table-column>
         <el-table-column label="创建时间" min-width="120">
@@ -100,28 +102,8 @@
             <span>{{ scope.row.add_time }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="订单号" min-width="140">
-          <template slot-scope="scope">
-            <span>{{ scope.row.order_id }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="实付金额" min-width="100">
-          <template slot-scope="scope">
-            <span>{{ scope.row.price }}</span>
-          </template>
-        </el-table-column>
         <el-table-column label="操作" min-width="100" fixed="right">
-          <template slot-scope="scope">
-            <el-button
-              v-if="scope.row.status === 'SUCCEEDED'"
-              size="mini"
-              type="text"
-              @click="handleDownload(scope.row)"
-              :disabled="!canDownload(scope.row)"
-              style="margin-left: 10px"
-              >下载</el-button
-            >
-          </template>
+          <template slot-scope="scope"> </template>
         </el-table-column>
       </el-table>
       <div class="acea-row row-right page">
@@ -140,7 +122,7 @@
 </template>
 
 <script>
-import { getBpRecordList, getBpRecordDetail } from '@/api/gxhc';
+import { getBpOrderList } from '@/api/gxhc';
 
 // 定义HTTP请求基础URL
 const HTTP_REQUEST_URL = 'https://mini.acture-hub.com';
@@ -199,7 +181,7 @@ export default {
         data: this.searchForm.data,
       };
 
-      getBpRecordList(params)
+      getBpOrderList(params)
         .then((response) => {
           this.recordList = response.data.list || response.data;
           this.total = response.data.count || 0;
@@ -219,6 +201,30 @@ export default {
       this.timeVal = e || [];
       this.searchForm.data = this.timeVal[0] ? (this.timeVal ? this.timeVal.join('-') : '') : '';
       this.getList();
+    },
+    formatSpreadInfo(row) {
+      // 处理推荐人信息显示
+      const infoParts = [];
+
+      // 添加推荐人昵称
+      if (row.spread_nickname) {
+        infoParts.push(row.spread_nickname);
+      }
+
+      // 添加推荐人ID
+      if (row.spread_uid) {
+        infoParts.push(row.spread_uid);
+      }
+
+      // 处理推荐人标签
+      if (row.spread_userTag && Array.isArray(row.spread_userTag)) {
+        const tagNames = row.spread_userTag.map((tag) => tag.label_name);
+        if (tagNames.length > 0) {
+          infoParts.push(tagNames.join(','));
+        }
+      }
+
+      return infoParts.join(' / ');
     },
     handleDownload(row) {
       // 修复下载逻辑，使用完整的API URL下载

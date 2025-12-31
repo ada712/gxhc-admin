@@ -169,19 +169,9 @@
             <div v-if="scope.row.is_del == 1" style="color: red">用户已注销</div>
           </template>
         </el-table-column>
-        <!-- <el-table-column label="付费会员" min-width="90">
+        <el-table-column label="认证" min-width="90">
           <template slot-scope="scope">
-            <div>{{ scope.row.isMember ? '是' : '否' }}</div>
-          </template>
-        </el-table-column> -->
-        <el-table-column label="用户等级" min-width="90">
-          <template slot-scope="scope">
-            <div>{{ scope.row.level }}</div>
-          </template>
-        </el-table-column>
-        <el-table-column label="分组" min-width="100">
-          <template slot-scope="scope">
-            <div>{{ scope.row.group_id }}</div>
+            <div>{{ getIdentityTypeName(scope.row.authInfo) }}</div>
           </template>
         </el-table-column>
         <el-table-column label="手机号" min-width="100">
@@ -189,24 +179,39 @@
             <div>{{ scope.row.phone }}</div>
           </template>
         </el-table-column>
-        <el-table-column label="用户类型" min-width="100">
-          <template slot-scope="scope">
-            <div>{{ scope.row.user_type }}</div>
-          </template>
-        </el-table-column>
         <!-- <el-table-column label="余额" prop="now_money" min-width="100" :sortable="true">
           <template slot-scope="scope">
             <div>{{ scope.row.now_money }}</div>
           </template>
         </el-table-column> -->
-         <el-table-column label="积分" prop="now_money" min-width="100" :sortable="true">
+        <el-table-column label="积分" min-width="100" :sortable="true">
           <template slot-scope="scope">
-            <div>{{ scope.row.now_money }}</div>
+            <div>{{ scope.row.integral }}</div>
           </template>
         </el-table-column>
-         <el-table-column label="能量" prop="now_money" min-width="100" :sortable="true">
+        <el-table-column label="能量" min-width="100" :sortable="true">
           <template slot-scope="scope">
             <div>{{ scope.row.energy }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="推荐人" min-width="100">
+          <template slot-scope="scope">
+            <div>{{ scope.row.spread_uid_nickname }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="用户类型" min-width="100">
+          <template slot-scope="scope">
+            <div>{{ scope.row.user_type }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="85折分享" min-width="100">
+          <template slot-scope="scope">
+            <div>{{ scope.row.shareCount }}次</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="B阶段邀请" min-width="100">
+          <template slot-scope="scope">
+            <div>{{ scope.row.spredadCount }}人</div>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="120">
@@ -324,6 +329,7 @@
 </template>
 
 <script>
+import { agentSpreadApi } from '@/api/agent';
 import userLabel from '@/components/userLabel';
 import { mapState } from 'vuex';
 import expandRow from './tableExpand.vue';
@@ -473,6 +479,16 @@ export default {
     // this.groupLists();
   },
   methods: {
+    getIdentityTypeName(authInfo) {
+      if (!authInfo || !authInfo.identity_type) {
+        return '';
+      }
+      const identityTypes = {
+        finance: '金融行业从业者',
+        entreprene: '创业者',
+      };
+      return identityTypes[authInfo.identity_type] || authInfo.identity_type;
+    },
     getCityList() {
       cityList().then((res) => {
         this.addresData = res.data;
@@ -528,6 +544,16 @@ export default {
           if (!this.formInline.spread_uid) {
             return this.$message.error('请上传用户');
           }
+          agentSpreadApi(this.formInline)
+            .then((res) => {
+              this.promoterShow = false;
+              this.$message.success(res.msg);
+              this.getList();
+              this.$refs[name].resetFields();
+            })
+            .catch((res) => {
+              this.$message.error(res.msg);
+            });
         }
       });
     },
@@ -1130,7 +1156,7 @@ img {
 .search-form {
   display: flex;
   justify-content: space-between;
-  .search-form-box{
+  .search-form-box {
     display: flex;
     flex-wrap: wrap;
     flex: 1;

@@ -38,6 +38,7 @@
           </el-form-item>
           <el-form-item>
             <el-button type="primary" v-db-click @click="handleSearch">查询</el-button>
+            <el-button class="" @click="exportList">导出</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -61,7 +62,12 @@
             <span>{{ scope.row.nickname }} / {{ scope.row.uid }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="流水线编号" min-width="230">
+        <el-table-column label="推荐人" min-width="110">
+          <template slot-scope="scope">
+            <span>{{ formatSpreadInfo(scope.row) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="流水线编号" min-width="280">
           <template slot-scope="scope">
             <span>{{ scope.row.run_id }}</span>
           </template>
@@ -85,9 +91,12 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="进度" min-width="120">
+        <el-table-column label="进度" min-width="160">
           <template slot-scope="scope">
-            <el-progress :percentage="scope.row.progress" :status="getProgressStatus(scope.row.status)"></el-progress>
+            <el-progress
+              :percentage="scope.row.progress"
+              :status="getProgressStatus(scope.row.status, scope.row.progress)"
+            ></el-progress>
           </template>
         </el-table-column>
         <el-table-column label="原始文件名" min-width="200">
@@ -95,12 +104,12 @@
             <span>{{ scope.row.origina_filename }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" min-width="120">
+        <el-table-column label="创建时间" min-width="160">
           <template slot-scope="scope">
             <span>{{ scope.row.add_time }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="订单号" min-width="140">
+        <el-table-column label="订单号" min-width="160">
           <template slot-scope="scope">
             <span>{{ scope.row.order_id }}</span>
           </template>
@@ -113,11 +122,10 @@
         <el-table-column label="操作" min-width="100" fixed="right">
           <template slot-scope="scope">
             <el-button
-              v-if="scope.row.status === 'SUCCEEDED'"
+              v-if="scope.row.progress === 100 && scope.row.file_id != ''"
               size="mini"
               type="text"
               @click="handleDownload(scope.row)"
-              :disabled="!canDownload(scope.row)"
               style="margin-left: 10px"
               >下载</el-button
             >
@@ -140,7 +148,8 @@
 </template>
 
 <script>
-import { getBpRecordList, getBpRecordDetail } from '@/api/gxhc';
+import { getBpRecordList } from '@/api/gxhc';
+import { exportBpList } from '@/api/export';
 
 // 定义HTTP请求基础URL
 const HTTP_REQUEST_URL = 'https://mini.acture-hub.com';
@@ -189,6 +198,61 @@ export default {
     this.getList();
   },
   methods: {
+    // 用户导出
+    async exportList() {
+      this.searchForm.keyword = this.searchForm.keyword || '';
+      this.searchForm.field_key = this.searchForm.field_key || '';
+      let [th, filekey, data, fileName] = [[], [], [], ''];
+      //   let fileName = "";
+      let excelData = JSON.parse(JSON.stringify(this.searchForm));
+      excelData.page = 1;
+      for (let i = 0; i < excelData.page + 1; i++) {
+        let lebData = await this.getExcelData(excelData);
+        if (!fileName) fileName = lebData.filename;
+        if (!filekey.length) {
+          filekey = lebData.fileKey;
+        }
+        if (!th.length) th = lebData.header;
+        if (lebData.export.length) {
+          data = data.concat(lebData.export);
+          excelData.page++;
+        } else {
+          this.$exportExcel(th, filekey, fileName, data);
+          return;
+        }
+      }
+    },
+    getExcelData(excelData) {
+      return new Promise((resolve, reject) => {
+        exportBpList(excelData).then((res) => {
+          resolve(res.data);
+        });
+      });
+    },
+    formatSpreadInfo(row) {
+      // 处理推荐人信息显示
+      const infoParts = [];
+
+      // 添加推荐人昵称
+      if (row.spread_nickname) {
+        infoParts.push(row.spread_nickname);
+      }
+
+      // 添加推荐人ID
+      if (row.spread_uid) {
+        infoParts.push(row.spread_uid);
+      }
+
+      // 处理推荐人标签
+      if (row.spread_userTag && Array.isArray(row.spread_userTag)) {
+        const tagNames = row.spread_userTag.map((tag) => tag.label_name);
+        if (tagNames.length > 0) {
+          infoParts.push(tagNames.join(','));
+        }
+      }
+
+      return infoParts.join(' / ');
+    },
     getList() {
       this.loading = true;
       const params = {
@@ -253,7 +317,7 @@ export default {
       // 统一转为大写进行比较
       const upperStatus = status ? status.toUpperCase() : '';
 
-      if (['QUEUED', 'RUNNING'].includes(upperStatus) && progress < 100) {
+      if (progress < 100 && !['FAILED', 'CANCELED'].includes(upperStatus)) {
         return '诊断中';
       } else if (['FAILED', 'CANCELED'].includes(upperStatus)) {
         return '诊断失败';
@@ -269,7 +333,7 @@ export default {
       // 统一转为大写进行比较
       const upperStatus = status ? status.toUpperCase() : '';
 
-      if (['QUEUED', 'RUNNING'].includes(upperStatus) && progress < 100) {
+      if (progress < 100 && !['FAILED', 'CANCELED'].includes(upperStatus)) {
         return 'more-t2';
       } else if (['FAILED', 'CANCELED'].includes(upperStatus)) {
         return 'more-t3';
@@ -279,9 +343,11 @@ export default {
         return 'more-t4';
       }
     },
-    getProgressStatus(status) {
+    getProgressStatus(status, progress) {
       const upperStatus = status ? status.toUpperCase() : '';
-
+      if (progress < 100 && !['FAILED', 'CANCELED'].includes(upperStatus)) {
+        return '';
+      }
       const statusMap = {
         SUCCEEDED: 'success',
         SUCCESS: 'success',

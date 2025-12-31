@@ -60,10 +60,27 @@ export function getBpRecordList(data) {
   });
 }
 
-export function getBpRecordDetail(data) {
+export function getBpOrderList(data) {
   return request({
-    url: 'marketing/energy_record',
+    url: 'bp/get_order_list',
     method: 'get',
     params: data,
   });
 }
+
+export function getFeedBackList(data) {
+  return request({
+    url: 'bp/get_feedback_list',
+    method: 'get',
+    params: data,
+  });
+}
+
+export function getShareList(data) {
+  return request({
+    url: 'bp/get_share_list',
+    method: 'get',
+    params: data,
+  });
+}
+

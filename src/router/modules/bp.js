@@ -50,5 +50,23 @@ export default {
       },
       component: () => import('@/pages/bp/apply/index'),
     },
+    {
+      path: 'feedback/index',
+      name: `${pre}feedback`,
+      meta: {
+        auth: ['admin-bp-feedback-index'],
+        title: 'BP反馈',
+      },
+      component: () => import('@/pages/bp/feedback/index'),
+    },
+    {
+      path: 'share/index',
+      name: `${pre}share`,
+      meta: {
+        auth: ['admin-bp-share-index'],
+        title: '分享记录',
+      },
+      component: () => import('@/pages/bp/share/index'),
+    },
   ],
 };
